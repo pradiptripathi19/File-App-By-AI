@@ -1,0 +1,6 @@
+{
+  "name": "File",
+  "description": "File is a modern, fast, lightweight, and privacy-focused file manager with advanced search, archives, security, file analysis and cleaner features.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
