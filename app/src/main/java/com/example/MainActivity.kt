@@ -20,7 +20,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -158,24 +160,18 @@ fun MainLayout(viewModel: FileViewModel) {
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(12.dp)
                         ) {
-                            // Beautiful light blue theme highlighted box for the folder logo
-                            Box(
+                            // Logo display showing PRADIP image badge
+                            Image(
+                                painter = painterResource(id = R.drawable.pradip_logo_1785602595418),
+                                contentDescription = "PRADIP Logo",
+                                contentScale = ContentScale.Crop,
                                 modifier = Modifier
-                                    .size(36.dp)
-                                    .clip(RoundedCornerShape(8.dp))
-                                    .background(MaterialTheme.colorScheme.primary),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Filled.FolderOpen,
-                                    contentDescription = null,
-                                    tint = MaterialTheme.colorScheme.onPrimary,
-                                    modifier = Modifier.size(20.dp)
-                                )
-                            }
+                                    .size(38.dp)
+                                    .clip(RoundedCornerShape(10.dp))
+                            )
                             
                             val headerStr = when (activeRoute) {
-                                is ExplorerRoute.Dashboard -> "File"
+                                is ExplorerRoute.Dashboard -> "Pradip"
                                 is ExplorerRoute.Browser -> "Browser"
                                 is ExplorerRoute.Analyzer -> "Analyzer"
                                 is ExplorerRoute.Cleaner -> "Cleaner"
@@ -189,7 +185,7 @@ fun MainLayout(viewModel: FileViewModel) {
                             Text(
                                 text = headerStr,
                                 style = MaterialTheme.typography.titleLarge,
-                                fontWeight = FontWeight.Medium,
+                                fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onBackground
                             )
                         }
